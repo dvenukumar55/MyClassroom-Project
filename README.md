@@ -1,38 +1,44 @@
-# 🎓 MyClassroom – Classroom Management Portal
+# 🎓 MyClassroom – MERN Classroom Management Portal
 
-A full-stack MERN classroom management application designed to improve communication and resource sharing between faculty and students.
+## 1. Project Description
 
-## 📌 Project Overview
+MyClassroom is a full-stack classroom management web application developed using the MERN stack. It provides a common platform for faculty and students to communicate, share learning resources, and manage classroom activities.
 
-MyClassroom is a web-based classroom management portal where faculty can publish announcements, upload study materials, and manage classroom resources. Students can securely log in to view announcements and access learning materials.
+Faculty members can publish announcements, upload study materials, and manage classroom resources. Students can log in to view announcements and access or download shared materials.
 
-The application uses role-based authentication to provide different features and permissions for faculty and students.
+The application implements JWT authentication and role-based access control to provide separate functionality for faculty and students.
 
-## 🚀 Features
+**GitHub Repository:** https://github.com/dvenukumar55/MyClassroom-Project
 
-### 👨‍🏫 Faculty
-- Secure faculty registration and login
-- Create classroom announcements
-- View and delete announcements
-- Upload study materials
-- View and delete uploaded files
-- Manage classroom resources
+---
 
-### 👨‍🎓 Students
-- Secure student registration and login
-- View classroom announcements
-- Access and download study materials
-- View shared classroom updates
+## 2. Features and Functionality
 
-### 🔐 Authentication & Security
-- JWT-based authentication
-- Role-based access control (Faculty / Student)
-- Password hashing using bcryptjs
-- Protected API routes
-- Input validation and error handling
-- Authorization for faculty-only operations
+### 👨‍🏫 Faculty Features
+- Faculty registration and secure login.
+- Create classroom announcements.
+- View and delete announcements.
+- Upload study materials.
+- View and delete uploaded files.
+- Manage classroom resources.
 
-## 🛠️ Tech Stack
+### 👨‍🎓 Student Features
+- Student registration and secure login.
+- View classroom announcements.
+- Access uploaded study materials.
+- Download learning resources.
+
+### 🔐 Security Features
+- JWT-based authentication.
+- Role-based access control.
+- Password hashing using bcryptjs.
+- Protected backend routes.
+- Input validation and error handling.
+- Faculty-only authorization for content management.
+
+---
+
+## 3. Technologies Used
 
 | Category | Technologies |
 |---|---|
@@ -41,41 +47,82 @@ The application uses role-based authentication to provide different features and
 | Backend | Node.js, Express.js |
 | Database | MongoDB Atlas |
 | ODM | Mongoose |
-| Authentication | JSON Web Tokens (JWT) |
-| Password Security | bcryptjs |
-| File Uploads | Multer |
-| API Communication | Axios |
-| Version Control | Git & GitHub |
+| Authentication | JSON Web Token (JWT) |
+| Password Hashing | bcryptjs |
+| File Upload | Multer |
+| API Requests | Axios |
+| Version Control | Git, GitHub |
 
-## 📂 Project Structure
+---
+
+## 4. Application Architecture
+
+MyClassroom follows a client-server architecture.
+
+### Architecture Flow
+
+```text
+        USER
+         |
+         v
+  React.js Frontend
+     (Vite)
+         |
+         | HTTP Requests (Axios)
+         v
+  Node.js + Express.js
+         |
+         v
+  Authentication Middleware
+      (JWT + Roles)
+         |
+         v
+       Routes
+         |
+         v
+     Controllers
+         |
+         v
+      Mongoose
+         |
+         v
+    MongoDB Atlas
+
+  File Uploads
+         |
+         v
+    Multer Middleware
+         |
+         v
+   Backend Uploads Folder
+```
+
+### Main Modules
+
+- **Frontend:** React components and pages handle login, registration, dashboards, announcements, and study materials.
+- **Backend:** Express.js handles API requests and application logic.
+- **Authentication:** JWT verifies authenticated users and their roles.
+- **Database:** MongoDB stores user accounts, announcements, and file information.
+- **File Management:** Multer handles study material uploads.
+
+### Project Structure
 
 ```text
 MyClass/
 │
 ├── backend/
 │   ├── config/
-│   │   └── db.js
 │   ├── controllers/
-│   │   ├── authController.js
-│   │   ├── announcementController.js
-│   │   └── fileController.js
 │   ├── middleware/
-│   │   └── authMiddleware.js
 │   ├── models/
-│   │   ├── user.js
-│   │   ├── announcement.js
-│   │   └── file.js
 │   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── announcementRoutes.js
-│   │   └── fileRoutes.js
 │   ├── uploads/
 │   ├── .env
-│   ├── .gitignore
 │   ├── package.json
 │   └── server.js
 │
 ├── client/
+│   ├── public/
 │   ├── src/
 │   │   ├── assets/
 │   │   ├── components/
@@ -84,9 +131,8 @@ MyClass/
 │   │   ├── services/
 │   │   ├── App.jsx
 │   │   └── main.jsx
-│   ├── public/
-│   ├── index.html
-│   └── package.json
+│   ├── package.json
+│   └── index.html
 │
 ├── frontend/
 │   └── Original HTML, CSS and JavaScript frontend
@@ -94,23 +140,36 @@ MyClass/
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+---
 
-### 1. Clone the Repository
+## 5. Setup and Installation
+
+### Prerequisites
+
+Install the following before running the application:
+
+- Node.js and npm
+- MongoDB Atlas account
+- Git
+- Visual Studio Code
+
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/dvenukumar55/MyClassroom-Project.git
-cd MyClass
+cd MyClassroom-Project
 ```
 
-### 2. Backend Setup
+### Step 2: Install Backend Dependencies
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder:
+### Step 3: Configure Environment Variables
+
+Create a `.env` file inside the `backend` folder.
 
 ```env
 PORT=5000
@@ -118,65 +177,152 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 ```
 
-Start the backend:
+Replace the example values with your own MongoDB connection string and a secure JWT secret.
+
+**Important:** Never upload your `.env` file or expose database credentials in GitHub.
+
+### Step 4: Install Frontend Dependencies
+
+Open another terminal from the project root:
 
 ```bash
+cd client
+npm install
+```
+
+---
+
+## 6. Instructions to Run the Application
+
+### Start the Backend
+
+Open a terminal:
+
+```bash
+cd backend
 npm start
 ```
 
-Backend runs at:
+Backend server:
 
-`http://localhost:5000`
+```text
+http://localhost:5000
+```
 
-### 3. Frontend Setup
+### Start the React Frontend
 
 Open another terminal:
 
 ```bash
 cd client
-npm install
 npm run dev
 ```
 
-Open the Vite development URL displayed in your terminal, usually:
+Open the local URL displayed by Vite, usually:
 
-`http://localhost:5173`
+```text
+http://localhost:5173
+```
 
-## 🔗 API Endpoints
+The frontend communicates with the backend through REST APIs.
 
-| Method | Endpoint | Description | Access |
+---
+
+## 7. API Endpoints
+
+| HTTP Method | Endpoint | Functionality | Access |
 |---|---|---|---|
-| POST | `/api/auth/register` | Register a user | Public |
-| POST | `/api/auth/login` | Login | Public |
-| GET | `/api/auth/profile` | Get protected profile | Authenticated |
-| GET | `/api/announcements` | Get announcements | Public |
+| POST | `/api/auth/register` | Register user | Public |
+| POST | `/api/auth/login` | User login | Public |
+| GET | `/api/auth/profile` | Protected profile | Authenticated |
+| GET | `/api/announcements` | View announcements | Public |
 | POST | `/api/announcements` | Create announcement | Faculty |
 | DELETE | `/api/announcements/:id` | Delete announcement | Faculty |
-| GET | `/api/files` | Get study materials | Public |
+| GET | `/api/files` | View study materials | Public |
 | POST | `/api/files` | Upload study material | Faculty |
 | DELETE | `/api/files/:id` | Delete study material | Faculty |
 
-## 🔑 User Roles
+---
 
-**Faculty**
-- Can create and delete announcements.
-- Can upload and delete study materials.
-- Can manage classroom resources.
+## 8. Screenshots and Demonstration
 
-**Student**
-- Can view announcements.
-- Can access and download study materials.
-- Cannot perform faculty-only operations.
+Screenshots of the application's main features will be added below.
 
+### Login Page
+![alt text](image.png)
 
+### Registration Page
+![alt text](image-1.png)
 
-## 🌐 Deployment
+### Faculty Dashboard
+![alt text](image-2.png)
 
-The project uses MongoDB Atlas for cloud database management.
+### Student Dashboard
+![alt text](image-3.png)
 
-Deployment configuration for the React frontend and Node.js backend can be added here once the application is deployed and verified.
+---
 
-## 👨‍💻 Developer
+## 9. AI Development Experience – Code0
+
+Code0 was used as an AI-powered coding assistant during the development of MyClassroom.
+
+It helped with understanding existing code, generating and improving selected code sections, identifying errors, and improving the frontend interface.
+
+AI-generated suggestions were reviewed and integrated into the existing project carefully. The application was also tested manually to verify functionality and resolve issues.
+
+### Specific Tasks Where Code0 Was Used
+
+**1. User Authentication and Password Security**
+- Used Code0 to assist with implementing registration and login functionality.
+- Improved password hashing using bcryptjs.
+- Reviewed password validation and duplicate account checks.
+- Tested registration and login using different user accounts.
+
+**2. JWT Authentication and Role-Based Access**
+- Used Code0 to assist with JWT authentication logic.
+- Implemented and reviewed protected routes.
+- Worked on separating faculty and student permissions.
+- Verified that student accounts cannot perform faculty-only operations.
+
+**3. Announcement Management**
+- Used Code0 to assist with announcement API implementation and error handling.
+- Worked on creating, retrieving, and deleting announcements.
+- Independently tested faculty permissions and student access.
+
+**4. Study Material Management**
+- Used Code0 to assist with file upload and deletion functionality.
+- Worked with Express, Multer, and MongoDB.
+- Tested file upload, retrieval, and deletion.
+
+**5. React Frontend and Dashboard Improvements**
+- Used Code0 to assist with React login and registration UI improvements.
+- Improved dashboard layout and styling.
+- Fixed UI issues, including logout handling and sidebar/dashboard alignment.
+- Verified the updated interface in the browser.
+
+### What I Learned from Using AI
+
+- How to use AI tools to understand and improve existing code.
+- How to identify and debug errors instead of blindly accepting generated code.
+- How frontend and backend components communicate.
+- The importance of manually testing AI-assisted implementations.
+- How to integrate AI-generated suggestions into an existing project while preserving its functionality.
+
+**My approach:** AI-assisted development combined with independent code review, debugging, and functional testing.
+
+---
+
+## 10. Future Enhancements
+
+- Real-time notifications.
+- Student-faculty messaging.
+- Password reset functionality.
+- Improved file organization and search.
+- Deployment of the complete MERN application.
+
+---
+
+## 11. Developer
 
 **D. Venukumar**
 
@@ -186,6 +332,8 @@ GitHub: [dvenukumar55](https://github.com/dvenukumar55)
 
 LinkedIn: [Dandetikar Venukumar](https://www.linkedin.com/in/dandetikar-venukumar/)
 
-## 📄 License
+---
+
+## 12. License
 
 This project is developed for educational purposes.
