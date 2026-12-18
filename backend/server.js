@@ -9,15 +9,27 @@ dotenv.config();
 
 const app = express();
 
+// app.use(cors());
+// app.use(express.json());
+
+// connectDB();
+
+// app.use((req,res,next)=>{
+//    console.log(req.method, req.url);
+//    next();
+// });
 app.use(cors());
+
+app.use((req, res, next) => {
+    console.log("CONTENT-TYPE:", req.headers["content-type"]);
+    console.log("METHOD:", req.method, "URL:", req.url);
+    next();
+});
+
 app.use(express.json());
 
 connectDB();
 
-app.use((req,res,next)=>{
-   console.log(req.method, req.url);
-   next();
-});
 app.get("/", (req, res) => {
   res.send("MyClass Backend is Running 🚀");
 });
