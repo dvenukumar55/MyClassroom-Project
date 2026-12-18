@@ -246,7 +246,7 @@ The frontend communicates with the backend through REST APIs.
 
 ## 8. Screenshots and Demonstration
 
-Screenshots of the application's main features will be added below.
+Screenshots of the application's main features are shown below.
 
 ### Login Page
 ![login page](screenshots/login.png)
