@@ -249,16 +249,18 @@ The frontend communicates with the backend through REST APIs.
 Screenshots of the application's main features will be added below.
 
 ### Login Page
-![alt text](image.png)
+![login page](screenshots/login.png)
 
 ### Registration Page
-![alt text](image-1.png)
+![Registration page](screenshots/registrationPage.png)
 
 ### Faculty Dashboard
-![alt text](image-2.png)
+![faculty page](screenshots/facultyDashboard.png)
+
 
 ### Student Dashboard
-![alt text](image-3.png)
+![student page](screenshots/studentDashboard.png)
+
 
 ---
 
